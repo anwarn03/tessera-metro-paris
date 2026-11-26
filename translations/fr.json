@@ -1,0 +1,23 @@
+{
+  "_meta": {"name": "Français"},
+  "screen": {"waiting": "Attente des horaires", "none": "Aucun passage disponible", "old": "Horaires possiblement anciens"},
+  "app": {
+    "name": "Métro Paris",
+    "summary": "Affiche les prochains métros à une station d’Île-de-France.",
+    "tile_name": "Panneau métro",
+    "tile_example": "Daumesnil, ligne 6",
+    "api_key": "Jeton API PRIM",
+    "api_key_hint": "Jeton API des données dynamiques du portail PRIM.",
+    "station": "Station",
+    "station_hint": "Tape au moins deux lettres pour rechercher une station de métro.",
+    "line": "Ligne de métro",
+    "direction": "Direction",
+    "direction_hint": "Recherche un terminus ; laisse vide pour mélanger les deux directions.",
+    "count": "Nombre de passages",
+    "count_hint": "De 1 à 4 passages au total sur ce panneau.",
+    "traffic": "Information trafic",
+    "traffic_hint": "Non disponible dans cette version.",
+    "l1":"1","l2":"2","l3":"3","l4":"4","l5":"5","l6":"6","l7":"7",
+    "l8":"8","l9":"9","l10":"10","l11":"11","l12":"12","l13":"13","l14":"14"
+  }
+}

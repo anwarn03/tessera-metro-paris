@@ -1,0 +1,83 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app".
+# Every field is explained in docs/MANIFEST.md. Start a plugin of your own with: python3 tools/new_plugin.py <id>
+id: metro_paris
+version: 0.1.0
+api: "0.29"
+icon: subway-variant
+maintainer: local
+license: MIT
+stage: beta
+topics: [travel]
+requires: { esphome: 2026.6.2 }
+boards: any
+flash_kb: 20
+
+# Tessera carries out these requests on Home Assistant. The ESP32 receives only
+# the mapped fields below; it never receives the PRIM API key.
+permissions:
+  network: [prim.iledefrance-mobilites.fr, data.iledefrance-mobilites.fr]
+attributes: [cloud]
+privacy: https://prim.iledefrance-mobilites.fr/
+inputs:
+  - { id: api_key, kind: secret, scope: all, label: api_key, hint: api_key_hint }
+
+tiles:
+  - id: departures
+    name: tile_name
+    icon: subway-variant
+    sizes: { min: 2x2, max: 3x3, full: true }
+    memory: 1700
+    data: departures
+    example: tile_example
+    preview: { title: "{destination}", countdown: at }
+    options:
+      - { id: stop, kind: choice, search: true, options_from: stations, label: station, hint: station_hint }
+      - id: line
+        kind: choice
+        label: line
+        choices:
+          - { value: C01371, label: l1 }
+          - { value: C01372, label: l2 }
+          - { value: C01373, label: l3 }
+          - { value: C01374, label: l4 }
+          - { value: C01375, label: l5 }
+          - { value: C01376, label: l6 }
+          - { value: C01377, label: l7 }
+          - { value: C01378, label: l8 }
+          - { value: C01379, label: l9 }
+          - { value: C01380, label: l10 }
+          - { value: C01381, label: l11 }
+          - { value: C01382, label: l12 }
+          - { value: C01383, label: l13 }
+          - { value: C01384, label: l14 }
+      - { id: direction, kind: choice, search: true, options_from: directions, label: direction, hint: direction_hint }
+      - { id: count, kind: number, min: 1, max: 4, step: 1, default: 2, label: count, hint: count_hint }
+
+fetch:
+  - id: departures
+    url: https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A{stop}%3A&LineRef=STIF%3ALine%3A%3A{line}%3A
+    headers: { Accept: application/json, apikey: "{api_key}" }
+    every: 3m
+    map:
+      items: "$.Siri.ServiceDelivery.StopMonitoringDelivery[0].MonitoredStopVisit[*]"
+      fields:
+        destination: "MonitoredVehicleJourney.DestinationName[0].value"
+        at: { path: "MonitoredVehicleJourney.MonitoredCall.ExpectedDepartureTime", as: epoch, tz: Europe/Paris }
+        status: "MonitoredVehicleJourney.MonitoredCall.DepartureStatus"
+      where: { destination: "{direction}" }
+      skip: { status: [cancelled] }
+      sort: at
+      limit: 8
+  - id: directions
+    url: https://prim.iledefrance-mobilites.fr/marketplace/stop-monitoring?MonitoringRef=STIF%3AStopArea%3ASP%3A{stop}%3A&LineRef=STIF%3ALine%3A%3A{line}%3A
+    headers: { Accept: application/json, apikey: "{api_key}" }
+    every: 5m
+    map:
+      items: "$.Siri.ServiceDelivery.StopMonitoringDelivery[0].MonitoredStopVisit[*]"
+      value: "MonitoredVehicleJourney.DestinationName[0].value"
+      label: "MonitoredVehicleJourney.DestinationName[0].value"
+  - id: stations
+    url: https://data.iledefrance-mobilites.fr/api/explore/v2.1/catalog/datasets/emplacement-des-gares-idf-data-generalisee/records?where=search%28nom_long%2C%22{search}%22%29%20AND%20metro%3D1&limit=20
+    every: 1h
+    map: { items: "$.results[*]", value: id_ref_zdc, label: [nom_long, res_com] }

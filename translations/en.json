@@ -1,0 +1,15 @@
+{
+  "_meta": {"name": "English"},
+  "app": {
+    "name": "Métro Paris", "summary": "Paris metro departure boards and traffic information.",
+    "tile_name": "Metro board", "tile_example": "Daumesnil, line 6",
+    "api_key": "PRIM API key", "api_key_hint": "Enter your dynamic-data API key.",
+    "station": "Station", "station_hint": "Search for a metro station.",
+    "line": "Metro line", "direction": "Direction", "direction_hint": "Leave empty for both directions.",
+    "count": "Number of departures", "count_hint": "Choose one to four departures.",
+    "traffic": "Traffic information", "traffic_hint": "Show traffic messages.",
+    "l1": "1", "l2": "2", "l3": "3", "l4": "4", "l5": "5", "l6": "6", "l7": "7",
+    "l8": "8", "l9": "9", "l10": "10", "l11": "11", "l12": "12", "l13": "13", "l14": "14"
+  },
+  "screen": {"waiting": "Waiting for departures", "none": "No departures", "old": "Information may be old"}
+}

@@ -1,0 +1,20 @@
+# Synthetic example for visual testing, not a recorded PRIM response.
+tiles:
+  - tile: departures
+    name: Daumesnil
+    options: { stop: { value: "71614", label: "Daumesnil" }, line: C01376, count: 2 }
+    sizes: [2x2, full]
+answers:
+  departures:
+    Siri:
+      ServiceDelivery:
+        StopMonitoringDelivery:
+          - MonitoredStopVisit:
+              - MonitoredVehicleJourney:
+                  PublishedLineName: [{ value: "6" }]
+                  DestinationName: [{ value: "Nation" }]
+                  MonitoredCall: { ExpectedDepartureTime: "{now+3m}" }
+              - MonitoredVehicleJourney:
+                  PublishedLineName: [{ value: "6" }]
+                  DestinationName: [{ value: "Nation" }]
+                  MonitoredCall: { ExpectedDepartureTime: "{now+7m}" }
